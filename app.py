@@ -17,71 +17,111 @@ TENANT_ID = "cef04b19-7776-4a94-b89b-375c77a8f936"
 REDIRECT_URI = "https://ecossistemagestaooffco.streamlit.app/"
 BASE_DIR = Path(__file__).resolve().parent
 
-# Cada item existente nesta lista aparece como uma aba.
-# Para adicionar outro HTML, copie o arquivo para a pasta do app.py e acrescente outro item.
+# Adicione novos painéis aqui. O arquivo deve ficar na mesma pasta do app.py.
 HTML_PANELS = [
-    {"file": "scorecard.html", "label": "Scorecard", "height": 2600},
-    {
-        "file": "radar_heineken_ultimate.html",
-        "label": "Radar Heineken Ultimate",
-        "height": 3000,
-    },
-    {
-        "file": "Overview Share NAB.html",
-        "label": "Overview Share NAB",
-        "height": 3600,
-    },
-    # {"file": "novo_painel.html", "label": "Novo painel", "height": 2600},
+    {"file": "scorecard.html", "label": "Scorecard", "icon": "▦", "height": 2800},
+    {"file": "radar_heineken_ultimate.html", "label": "Radar Heineken Ultimate", "icon": "◉", "height": 3400},
+    {"file": "Overview Share NAB.html", "label": "Overview Share NAB", "icon": "◫", "height": 3800},
+    # {"file": "novo_painel.html", "label": "Novo painel", "icon": "▤", "height": 3000},
 ]
 
 st.markdown(
     """
     <style>
-      .stApp { background: #f6f8f9; }
+      :root {
+        --ambev-blue: #001E50;
+        --ambev-blue-2: #003B71;
+        --ambev-cyan: #00A7E1;
+        --ambev-sky: #EAF7FC;
+        --ambev-ink: #12263A;
+        --ambev-muted: #60758A;
+        --ambev-line: #DCE6EE;
+        --ambev-bg: #F4F7FA;
+      }
+      html, body, [class*="css"] { font-family: "Segoe UI", Arial, sans-serif; }
+      .stApp { background: var(--ambev-bg); color: var(--ambev-ink); }
       [data-testid="stHeader"] { background: transparent; }
-      .block-container { max-width: 1680px; padding: 1.35rem 2rem 2rem; }
-      .auth-spacer { height: 7vh; }
+      [data-testid="stToolbar"] { z-index: 20; }
+      #MainMenu { visibility: hidden; }
+      footer { visibility: hidden; }
+      .block-container { max-width: 1740px; padding: 1.15rem 2rem 2.5rem; }
+
+      /* Login */
+      .auth-spacer { height: 8vh; }
       .auth-card {
-        max-width: 510px; margin: 0 auto; padding: 2.25rem 2.6rem 2rem;
-        border: 1px solid #e1e9e6; border-radius: 18px; background: #fff;
-        box-shadow: 0 12px 38px rgba(20,50,45,.09); text-align: center;
+        max-width: 500px; margin: 0 auto; padding: 2.35rem 2.55rem 2rem;
+        background: #fff; border: 1px solid var(--ambev-line); border-radius: 20px;
+        box-shadow: 0 22px 65px rgba(0,30,80,.12); text-align: center;
+        position: relative; overflow: hidden;
       }
-      .auth-logo, .app-mark {
-        display: grid; place-items: center; color: #fff;
-        background: linear-gradient(145deg,#08784f,#174c62);
+      .auth-card::before {
+        content: ""; position: absolute; inset: 0 0 auto; height: 7px;
+        background: linear-gradient(90deg,var(--ambev-blue),var(--ambev-cyan));
       }
-      .auth-logo { width: 58px; height: 58px; margin: 0 auto 1.1rem; border-radius: 15px; font-size: 28px; }
-      .auth-rule { height: 1px; background: #e8eeeb; margin: 1.1rem 0; }
-      .auth-card h1 { margin: 0; color: #173b36; font-size: 1.8rem; }
-      .auth-subtitle { margin: .35rem 0 1rem; color: #08784f; font-weight: 700; }
-      .auth-copy { margin: 0 0 1.25rem; color: #687b78; font-size: .94rem; }
+      .brand-symbol {
+        width: 68px; height: 68px; margin: 0 auto 1.25rem; display: grid;
+        place-items: center; border-radius: 18px; color: #fff; font-size: 30px;
+        font-weight: 800; background: linear-gradient(145deg,var(--ambev-blue),var(--ambev-blue-2));
+        box-shadow: 0 10px 24px rgba(0,59,113,.22);
+      }
+      .auth-eyebrow { color: var(--ambev-cyan); font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+      .auth-card h1 { margin: .45rem 0 .4rem; color: var(--ambev-blue); font-size: 1.85rem; letter-spacing: -.025em; }
+      .auth-copy { color: var(--ambev-muted); line-height: 1.55; margin: 0 auto 1.5rem; max-width: 390px; }
       .auth-button {
         display: flex; align-items: center; justify-content: center; gap: 12px;
-        padding: 13px 20px; border-radius: 9px; color: #fff !important;
-        background: #08784f; text-decoration: none; font-weight: 700;
+        width: 100%; padding: 14px 18px; box-sizing: border-box; border-radius: 10px;
+        background: var(--ambev-blue); color: #fff !important; text-decoration: none;
+        font-weight: 750; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
       }
+      .auth-button:hover { background: var(--ambev-blue-2); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(0,30,80,.18); }
       .microsoft-mark { display:grid; grid-template-columns:9px 9px; grid-template-rows:9px 9px; gap:2px; }
       .microsoft-mark span:nth-child(1){background:#f25022}.microsoft-mark span:nth-child(2){background:#7fba00}
       .microsoft-mark span:nth-child(3){background:#00a4ef}.microsoft-mark span:nth-child(4){background:#ffb900}
-      .auth-security { color:#879793; font-size:.78rem; margin:1rem 0 0; }
+      .auth-security { color:#7A8DA0; font-size:.78rem; margin:1rem 0 0; }
+
+      /* Cabeçalho */
       .app-masthead {
-        display: flex; align-items: center; gap: 13px; padding: 1rem 1.2rem;
-        border: 1px solid #e1e9e6; border-radius: 13px; background: #fff; margin-bottom: 1rem;
+        min-height: 82px; display:flex; align-items:center; justify-content:space-between;
+        gap: 20px; padding: 1.15rem 1.35rem; border-radius: 18px;
+        color:#fff; background: linear-gradient(112deg,var(--ambev-blue) 0%,var(--ambev-blue-2) 72%,#006A9D 100%);
+        box-shadow: 0 12px 30px rgba(0,30,80,.18); position:relative; overflow:hidden;
       }
-      .app-mark { width: 43px; height: 43px; flex: 0 0 43px; border-radius: 11px; font-size: 22px; }
-      .app-masthead h1 { margin: 0; color: #173b36; font-size: 1.35rem; }
-      .app-masthead p { margin: .15rem 0 0; color: #71827e; font-size: .86rem; }
-      .user-chip { color: #657873; font-size: .82rem; text-align: right; padding-top: .35rem; }
-      div[data-testid="stTabs"] button { font-weight: 700; }
-      div[data-testid="stTabs"] button[aria-selected="true"] { color: #08784f; }
-      div[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: #08784f; }
-      div[data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 5px; }
-      iframe { border: 0; }
-      @media (max-width: 700px) {
-        .block-container { padding: 1rem .65rem 1.5rem; }
-        .auth-card { padding: 1.8rem 1.2rem; }
-        .app-masthead { padding: .8rem; }
-        .app-masthead h1 { font-size: 1.15rem; }
+      .app-masthead::after {
+        content:""; position:absolute; width:240px; height:240px; right:-70px; top:-105px;
+        border:38px solid rgba(255,255,255,.07); border-radius:50%;
+      }
+      .brand-group { display:flex; align-items:center; gap:14px; position:relative; z-index:1; }
+      .app-mark {
+        width:48px; height:48px; flex:0 0 48px; display:grid; place-items:center;
+        border-radius:13px; background:#fff; color:var(--ambev-blue); font-weight:900; font-size:22px;
+      }
+      .app-masthead h1 { margin:0; color:#fff; font-size:1.45rem; letter-spacing:-.02em; }
+      .app-masthead p { margin:.2rem 0 0; color:#D9EDF7; font-size:.88rem; }
+      .geo-pill { position:relative; z-index:1; padding:.45rem .75rem; border:1px solid rgba(255,255,255,.3); border-radius:999px; font-size:.75rem; font-weight:750; letter-spacing:.06em; }
+
+      .session-row { margin:.55rem 0 .35rem; }
+      .user-chip { color:var(--ambev-muted); font-size:.8rem; text-align:right; padding-top:.45rem; }
+      .user-chip strong { color:var(--ambev-blue); }
+      div[data-testid="stButton"] button { border-radius:9px; border-color:#CCD9E4; font-weight:650; }
+      div[data-testid="stButton"] button:hover { border-color:var(--ambev-cyan); color:var(--ambev-blue); }
+
+      /* Abas */
+      div[data-testid="stTabs"] { background:#fff; border:1px solid var(--ambev-line); border-radius:16px; padding:.4rem .65rem .75rem; box-shadow:0 8px 22px rgba(0,30,80,.06); }
+      div[data-testid="stTabs"] [data-baseweb="tab-list"] { gap:8px; border-bottom:1px solid var(--ambev-line); padding:.25rem .25rem 0; }
+      div[data-testid="stTabs"] button { color:#526A80; font-weight:700; border-radius:9px 9px 0 0; padding:.75rem 1rem; }
+      div[data-testid="stTabs"] button:hover { color:var(--ambev-blue); background:var(--ambev-sky); }
+      div[data-testid="stTabs"] button[aria-selected="true"] { color:var(--ambev-blue); background:#F3FAFD; }
+      div[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background:var(--ambev-cyan); height:3px; border-radius:3px 3px 0 0; }
+      div[data-testid="stIFrame"] { margin-top:.45rem; border-radius:12px; overflow:hidden; background:#fff; }
+      iframe { border:0 !important; background:#fff; }
+
+      .missing-files { padding:.85rem 1rem; border-radius:10px; background:#FFF8E6; border:1px solid #F4D691; color:#755500; font-size:.86rem; }
+      @media(max-width:700px){
+        .block-container{padding:.75rem .55rem 1.5rem}.auth-card{padding:2rem 1.25rem 1.5rem}
+        .app-masthead{padding:1rem;min-height:70px}.geo-pill{display:none}.app-mark{width:42px;height:42px;flex-basis:42px}
+        .app-masthead h1{font-size:1.15rem}.app-masthead p{font-size:.77rem}
+        .user-chip{text-align:left}.session-row{margin-bottom:.55rem}
+        div[data-testid="stTabs"]{padding:.25rem}.block-container iframe{min-width:100%}
       }
     </style>
     """,
@@ -101,33 +141,35 @@ def microsoft_login_url() -> str:
 
 def show_login() -> None:
     st.markdown('<div class="auth-spacer"></div>', unsafe_allow_html=True)
-    _, center, _ = st.columns([1, 1.45, 1])
+    _, center, _ = st.columns([1, 1.38, 1])
     with center:
         st.markdown(
             f"""
             <div class="auth-card">
-              <div class="auth-logo">📊</div><div class="auth-rule"></div>
+              <div class="brand-symbol">A</div>
+              <div class="auth-eyebrow">Ecossistema Gestão OFF CO</div>
               <h1>Ambev Scorecard</h1>
-              <p class="auth-subtitle">Acompanhamento comercial</p>
-              <p class="auth-copy">Entre com sua conta corporativa Microsoft para acessar os painéis.</p>
+              <p class="auth-copy">Indicadores comerciais, performance e inteligência de mercado em um único ambiente.</p>
               <a class="auth-button" href="{microsoft_login_url()}">
-                <span class="microsoft-mark"><span></span><span></span><span></span><span></span></span>
+                <span class="microsoft-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span>Entrar com Microsoft</span>
               </a>
-              <p class="auth-security">Conexão segura com sua conta corporativa</p>
+              <p class="auth-security">Acesso seguro com sua conta corporativa</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
 
-def resolve_panels() -> list[dict]:
-    panels = []
+def resolve_panels() -> tuple[list[dict], list[str]]:
+    panels, missing = [], []
     for item in HTML_PANELS:
         path = BASE_DIR / item["file"]
         if path.is_file():
             panels.append({**item, "path": path})
-    return panels
+        else:
+            missing.append(item["file"])
+    return panels, missing
 
 
 def render_panel(panel: dict) -> None:
@@ -138,13 +180,12 @@ def render_panel(panel: dict) -> None:
     except OSError as exc:
         st.error(f"Não foi possível abrir {panel['file']}: {exc}")
         return
-    components.html(content, height=int(panel.get("height", 2600)), scrolling=True)
+    components.html(content, height=int(panel.get("height", 3000)), scrolling=True)
 
 
-# Mantém o fluxo OAuth utilizado no código fornecido.
+# Mantém o fluxo de autenticação usado no aplicativo atual.
 if "code" in st.query_params:
     st.session_state.autenticado = True
-
 if not st.session_state.get("autenticado", False):
     show_login()
     st.stop()
@@ -163,9 +204,13 @@ except Exception:
 
 st.markdown(
     """
-    <div class="app-masthead"><div class="app-mark">📊</div><div>
-      <h1>Ambev Scorecard</h1><p>Painéis de performance e acompanhamento</p>
-    </div></div>
+    <div class="app-masthead">
+      <div class="brand-group">
+        <div class="app-mark">A</div>
+        <div><h1>Ambev Scorecard</h1><p>Performance comercial e inteligência de mercado</p></div>
+      </div>
+      <div class="geo-pill">GESTÃO OFF CO</div>
+    </div>
     """,
     unsafe_allow_html=True,
 )
@@ -173,7 +218,7 @@ st.markdown(
 user_col, logout_col = st.columns([6, 1])
 with user_col:
     st.markdown(
-        f'<div class="user-chip">Conectado: {html.escape(str(user_name))}</div>',
+        f'<div class="user-chip">Conectado como <strong>{html.escape(str(user_name))}</strong></div>',
         unsafe_allow_html=True,
     )
 with logout_col:
@@ -182,16 +227,18 @@ with logout_col:
         st.query_params.clear()
         st.rerun()
 
-panels = resolve_panels()
+panels, missing = resolve_panels()
 if not panels:
     st.error("Nenhum HTML configurado foi encontrado na mesma pasta do app.py.")
     st.stop()
-
-missing = [item["file"] for item in HTML_PANELS if not (BASE_DIR / item["file"]).is_file()]
 if missing:
-    st.warning("Arquivos ainda não encontrados: " + ", ".join(missing))
+    st.markdown(
+        '<div class="missing-files"><strong>Aviso:</strong> estes painéis serão exibidos quando os arquivos forem adicionados: '
+        + html.escape(", ".join(missing)) + "</div>",
+        unsafe_allow_html=True,
+    )
 
-tabs = st.tabs([panel["label"] for panel in panels])
+tabs = st.tabs([f"{panel['icon']}  {panel['label']}" for panel in panels])
 for tab, panel in zip(tabs, panels):
     with tab:
         render_panel(panel)
