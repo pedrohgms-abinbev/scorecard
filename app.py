@@ -31,7 +31,7 @@ HTML_PANELS = [
         "file": "scorecard.html",
         "label": "Scorecard",
         "icon": "▦",
-        "height": 2000,
+        "height": 1800,
     },
     {
         "file": "radar_heineken_ultimate.html",
