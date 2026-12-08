@@ -37,7 +37,7 @@ HTML_PANELS = [
         "file": "radar_heineken_ultimate.html",
         "label": "Radar Heineken Ultimate",
         "icon": "◉",
-        "height": 4000,
+        "height": 4500,
     },
     {
         "file": "Overview Share NAB.html",
