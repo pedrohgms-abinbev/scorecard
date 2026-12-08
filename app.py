@@ -43,7 +43,7 @@ HTML_PANELS = [
         "file": "Overview Share NAB.html",
         "label": "Overview Share NAB",
         "icon": "◫",
-        "height": 3800,
+        "height": 3500,
     },
     # Exemplo:
     # {"file": "novo_painel.html", "label": "Novo painel", "icon": "▤", "height": 3000},
