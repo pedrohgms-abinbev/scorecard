@@ -8,10 +8,10 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # =============================================================================
-# AMBEV SCORECARD | CONFIGURACAO GERAL
+# GESTÃO OFF CO AMBEV | CONFIGURACAO GERAL
 # =============================================================================
 st.set_page_config(
-    page_title="Ambev Scorecard",
+    page_title="GESTÃO OFF CO AMBEV",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="collapsed",
