@@ -27,12 +27,12 @@ LOGO_PATH = BASE_DIR / "images" / "logo.png"
 # Para adicionar uma nova aba, coloque o HTML na mesma pasta do app.py e
 # acrescente somente mais um item abaixo.
 HTML_PANELS = [
-    {
-        "file": "scorecard.html",
-        "label": "Scorecard",
-        "icon": "▦",
-        "height": 1800,
-    },
+#    {
+#        "file": "scorecard.html",
+#        "label": "Scorecard",
+#        "icon": "▦",
+#        "height": 1800,
+#    },
     {
         "file": "radar_heineken_ultimate.html",
         "label": "Radar Heineken Ultimate",
