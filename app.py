@@ -312,7 +312,7 @@ def show_login() -> None:
             <div class="auth-card">
               {logo_markup("login-logo")}
               <div class="auth-eyebrow">Ecossistema Gestão OFF CO</div>
-              <h1>Ambev Scorecard</h1>
+              <h1>Gestão OFF CO AmBev</h1>
               <p class="auth-copy">
                 Indicadores comerciais, performance e inteligência de mercado em um único ambiente.
               </p>
